@@ -67,7 +67,7 @@ const updateItemData = async (req, resp) => {
 // SEARCH PARTICULA HARDWARE ITEM //
 const getSearchItemData = async (req, resp) => {
   const searchValue = req.query.searchKey?.trim()
-  console.log(searchValue)
+  //console.log(searchValue)
   try {
     const searchResult = await itItemCollection
       .find({

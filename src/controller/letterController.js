@@ -190,6 +190,7 @@ async function searchLetter(req, resp) {
         { designation: { $regex: searchValue, $options: "i" } },
         { department: { $regex: searchValue, $options: "i" } },
         { room: { $regex: searchValue, $options: "i" } },
+        { lcategory: { $regex: searchValue, $options: "i" } },
       ],
     });
     if (!searchResult.length) return sendError(resp, 404, "No Letter Found");

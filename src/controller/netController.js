@@ -36,7 +36,8 @@ const getTaskDataforNet = async (req, resp) => {
 
   try {
     const alltaskData = await netCollection
-      .find({ it_personnel: it_person })
+      //.find({ it_personnel: it_person })
+      .find({ status: { $in: ["Pending", "In Progress"] } })
       .sort({ _id: -1 });
 
     if (!alltaskData.length) {
@@ -124,7 +125,7 @@ const editDatafromJE = async (req, resp) => {
     //console.log(setRemarks)
     const result = await netCollection.findByIdAndUpdate(
       e_id,
-      { it_personnel, status, remarks:setRemarks, assignDate },
+      { it_personnel, status, remarks: setRemarks, assignDate },
       { new: true },
     );
     //console.log(result)
